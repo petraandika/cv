@@ -1,5 +1,10 @@
 'use strict';
 
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.scrollTo(0, 0);
+
 
 
 // element toggle function
@@ -105,9 +110,9 @@ for (let i = 0; i < filterBtn.length; i++) {
     selectValue.innerText = this.innerText;
     filterFunc(selectedValue);
 
-    lastClickedBtn.classList.remove("active");
+    const siblingBtns = this.closest(".filter-list").querySelectorAll("[data-filter-btn]");
+    siblingBtns.forEach((btn) => btn.classList.remove("active"));
     this.classList.add("active");
-    lastClickedBtn = this;
 
   });
 
@@ -145,7 +150,8 @@ for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
 
     for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
+      const navTarget = this.dataset.navTarget || this.textContent.trim().toLowerCase();
+      if (navTarget === pages[i].dataset.page) {
         pages[i].classList.add("active");
         navigationLinks[i].classList.add("active");
         window.scrollTo(0, 0);
@@ -157,3 +163,40 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
   });
 }
+
+
+// Image lightbox for full-size preview on click
+(function () {
+  const lightbox = document.createElement("div");
+  lightbox.className = "img-lightbox";
+  lightbox.innerHTML = `
+    <button class="img-lightbox-close" type="button" aria-label="Close">&times;</button>
+    <div class="img-lightbox-content">
+      <img src="" alt="Preview">
+    </div>
+  `;
+  document.body.appendChild(lightbox);
+
+  const lightboxImg = lightbox.querySelector("img");
+  const closeBtn = lightbox.querySelector(".img-lightbox-close");
+
+  document.querySelectorAll(".project-item a").forEach((link) => {
+    link.addEventListener("click", function (e) {
+      const img = this.querySelector(".project-img img");
+      if (!img) return;
+      e.preventDefault();
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || "Preview";
+      lightbox.classList.add("active");
+    });
+  });
+
+  const closeLightbox = () => lightbox.classList.remove("active");
+  closeBtn.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLightbox();
+  });
+})();

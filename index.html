@@ -15,7 +15,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/style.css?v=5">
 
   <!--
     - google font link
@@ -88,7 +88,7 @@
             <div class="contact-info">
               <p class="contact-title">Phone</p>
 
-              <a href="tel:+12133522795" class="contact-link">+6281281302166</a>
+              <a href="tel:+6281281302166" class="contact-link">+6281281302166</a>
             </div>
 
           </li>
@@ -102,7 +102,7 @@
             <div class="contact-info">
               <p class="contact-title">Birthday</p>
 
-              <time datetime="1982-06-23">26 July, 2005</time>
+              <time datetime="2005-07-26">26 July, 2005</time>
             </div>
 
           </li>
@@ -170,23 +170,30 @@
         <ul class="navbar-list">
 
           <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
+            <button class="navbar-link  active" data-nav-link data-nav-target="about">About</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
+            <button class="navbar-link" data-nav-link data-nav-target="resume">Resume</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
+            <button class="navbar-link" data-nav-link data-nav-target="portfolio">Portfolio</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Sertifications</button>
+            <button class="navbar-link" data-nav-link data-nav-target="sertifications">Sertifications</button>
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
+            <button class="navbar-link" data-nav-link data-nav-target="contact">Contact</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="lang-toggle-btn" id="lang-toggle" type="button" title="Terjemahkan ke Bahasa Indonesia">
+              <ion-icon name="language-outline"></ion-icon>
+              <span id="lang-toggle-label">ID</span>
+            </button>
           </li>
 
         </ul>
@@ -306,49 +313,7 @@ My goal is to grow as a web developer and designer, bringing creative, user-cent
         -->
 
 
-        <!--
-          - testimonials modal
-        -->
 
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Daniel lewis" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Daniel lewis</h4>
-
-              <time datetime="2021-06-14">14 June, 2021</time>
-
-              <div data-modal-text>
-                <p>
-                  Richard was hired to create a corporate identity. We were very pleased with the work done. She has a
-                  lot of experience
-                  and is very concerned about the needs of client. Lorem ipsum dolor sit amet, ullamcous cididt
-                  consectetur adipiscing
-                  elit, seds do et eiusmod tempor incididunt ut laborels dolore magnarels alia.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
-        </div>
 
 
         <!--
@@ -442,7 +407,7 @@ My goal is to grow as a web developer and designer, bringing creative, user-cent
               <span>2023 — now</span>
 
               <p class="timeline-text">
-                I am currently a 6th-semester student with a GPA of 3.86/4.00 on Information System Majority.
+                I am currently a 7th-semester student with a GPA of 3.85/4.00 on Information System Majority.
               </p>
 
             </li>
@@ -479,39 +444,62 @@ My goal is to grow as a web developer and designer, bringing creative, user-cent
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">UIX Designer Project</h4>
+              <h4 class="h4 timeline-item-title">E-Commerce Website (a.midenossoft.com)</h4>
 
-              <span>2024 - 2025</span>
+              <span>2024</span>
 
               <p class="timeline-text">
-                Making E-Commerce UIX with Figma as a College Assignment
+                • Built a web-based e-commerce platform using PHP, HTML, CSS, JavaScript, and MySQL.<br>
+                • Key features: game top-up, vouchers, electricity tokens, and mobile credit.
               </p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">Web Designer</h4>
+              <h4 class="h4 timeline-item-title">Attendance Website (sipayroll.online &amp; absensigurusdporis.my.id)</h4>
 
-              <span>2025 - now</span>
+              <span>2025 - 2026</span>
 
               <p class="timeline-text">
-                Making E-Commerce (Game Top-Up Sites (Web-Based))<br>
-                Making MarketPlace AI Integrated<br>
-                Creating Human Resource Information System (Attendance with Geolocation & Payroll)<br>
-                Developing Website for Customer Data (Sales Input & Dashboard)
+                • Built a fingerprint-integrated attendance platform &amp; AI data recap for SD Poris Indah.<br>
+                • Built a Face ID attendance platform &amp; clinic features for Klinik Kita Cikupa.
               </p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">UIX GitHub</h4>
+              <h4 class="h4 timeline-item-title">Clinic Membership Website (sabiku.my.id)</h4>
 
-              <span>2025 - now</span>
+              <span>2026</span>
 
               <p class="timeline-text">
-              Making Portopolio Design with GitHub, with .php
+                • Built a membership platform for Klinik Kita Cikupa for member benefits.
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Smart Application (PT Amara Cisadane)</h4>
+
+              <span>2026</span>
+
+              <p class="timeline-text">
+                • Built a smart application to assist and simplify Amara Cisadane employees in carrying out their daily tasks.
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Donation Application – Circumcision (on-proccess) (Klinik Kita Cikupa)</h4>
+
+              <span>2026</span>
+
+              <p class="timeline-text">
+                • Built a smart application to collect funds from various vendors to be donated in the form of circumcision services for orphans.
               </p>
 
             </li>
@@ -983,6 +971,19 @@ My goal is to grow as a web developer and designer, bringing creative, user-cent
         </a>
       </li>
 
+      <li class="project-item active" data-filter-item data-category="community service">
+        <a href="./assets/images/Sertif-83.pdf" target="_blank" rel="noopener">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="eye-outline"></ion-icon>
+            </div>
+            <embed src="./assets/images/Sertif-83.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" style="width:100%;height:100%;pointer-events:none;">
+          </figure>
+          <h3 class="project-title">Bakti Sosial Mahasiswa</h3>
+          <p class="project-category">community service</p>
+        </a>
+      </li>
+
     </ul>
 
   </section>
@@ -1043,7 +1044,8 @@ My goal is to grow as a web developer and designer, bringing creative, user-cent
   <!--
     - custom js link
   -->
-  <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/script.js?v=5"></script>
+  <script src="./assets/js/translate.js?v=4"></script>
 
   <!--
     - ionicon link
